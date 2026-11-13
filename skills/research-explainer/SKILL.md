@@ -168,7 +168,10 @@ voices in [references/voice.md](references/voice.md).
    (`--only scene:i`).
 3. Accuracy pass: re-read the narration against the ledger, one claim at a time. If you can, give the narration, the ledger
    and the sources to a separate reviewer agent and ask it to find claims that overstate, drop a caveat, or mislabel status.
-4. Report to the user: length, size, languages, voice, the final review scores, what was checked, anything you could not
+4. Stepped animation: `python3 scripts/check_cadence.py <video.mp4>` on every draft (diorama, short and watercolor
+   templates too). Exit 1 means a boil or on-twos rate does not divide the frame rate and the video will flicker on
+   YouTube; fix the rate (references/motion.md, render contract) before export.
+5. Report to the user: length, size, languages, voice, the final review scores, what was checked, anything you could not
    verify, and what you would improve next.
 
 ## 9. Slides (optional)
@@ -230,7 +233,7 @@ still applies: the intake questions the request does not already answer (step 1;
 run, pick sensible defaults, write them at the top of a short plan and go on), a plan of beats (scenes.md or the
 template's own plan file) shown before coding when the user is there, the accuracy rules (the data script asserts every
 number it shows; the screen says recorded, simulated or made up), the motion review loop (references/motion.md), drafts
-first, and the final export only after the user approves the draft.
+first, the cadence check (step 8.4), and the final export only after the user approves the draft.
 
 ## When the skill cannot do something
 

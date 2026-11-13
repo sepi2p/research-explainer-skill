@@ -33,9 +33,9 @@ ladder.
 | Minimum sizes (at 854×480) | body 18 px, slip text 15 px, citations/footers 12 px; a slip shows ≤ 12 words |
 | Languages | text follows the render language (`E.LANG`, `E.RTL`, `E.num`, label table `E.L`); Persian is right-to-left with Persian digits everywhere except code, ids and citations |
 | Texture | static grain tile at 7 % multiply; warm radial vignette; flat offset shadows (3 px, 22 %) |
-| Always-alive motion | line boil 8 fps; dust motes; puppet breathing and blinks every 2.5–5 s; camera micro-drift ±4 px / ±3 px at 0.05 Hz; map points breathe ±6 % |
+| Always-alive motion | line boil 7.5 fps (every 4th frame at 30 fps: steps must divide the frame rate, or the uneven pulse flickers on YouTube); dust motes; puppet breathing and blinks every 2.5–5 s; camera micro-drift ±4 px / ±3 px at 0.05 Hz; map points breathe ±6 % |
 | Rhythm | something meaningful changes on every narration clause (at least every 2–3 s); a bigger change each chapter |
-| Characters | ≤ 3 animated; on twos (12 fps) with seeded ±0.5° jitter; camera and data at 30 fps; no walking, no hand contact: objects move by themselves (fly along threads, slide through slots) |
+| Characters | ≤ 3 animated; on twos (15 fps at 30 fps) with seeded ±0.5° jitter; camera and data at 30 fps; no walking, no hand contact: objects move by themselves (fly along threads, slide through slots) |
 | Easing | objects: spring k 170, d 18 (`E.SPR.obj`); snap 400/34; heavy 120/24; camera: cubic in-out 0.6–1.6 s; UI cards 0.3–0.5 s |
 | Transitions | no hard cuts. Between chapters the "rung climb": the old scene slides down while the new one arrives from above (0.45 s each side), the chapter label slides in for ~2.2 s |
 | HUD | ladder at screen right (current rung saffron, finished ink, locked grey with a padlock; a rung cracks when its question breaks it); hidden inside frame shots |

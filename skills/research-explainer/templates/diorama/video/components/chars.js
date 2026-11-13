@@ -1,5 +1,5 @@
 // The demo's puppet: Pip, a small cut-paper baker in a saffron jumper and a brick-red knitted hat with a pompom.
-// Animated on twos (12 fps) with a seeded ±0.5° jitter, breathing and blinking; no walking and no hand contact.
+// Animated on twos (15 fps at 30 fps) with a seeded ±0.5° jitter, breathing and blinking; no walking and no hand contact.
 // Copy this file's pattern for your own cast (cap: 3 animated characters). Origin = bottom centre of the torso, which
 // usually sits hidden behind a counter or bench, so the puppet needs no legs.
 (() => {
@@ -47,7 +47,7 @@
     const pose = o.poseKeys ? E.pipPoseAt(t, o.poseKeys) : POSES[o.pose || 'rest'];
     const ex = o.exprKeys ? E.pipExprAt(t, o.exprKeys) : EXPR[o.expr || 'neutral'];
     const breathe = 1 + 0.02 * Math.sin(2 * Math.PI * 0.25 * t);
-    const jit = (E.rng(E.hash('pj' + Math.floor(t * 12)))() - 0.5) * 1.0;
+    const jit = (E.rng(E.hash('pj' + Math.floor(t * E.STEP.chars + 1e-6)))() - 0.5) * 1.0;
     let hop = 0, sq = 1;
     if (o.hop !== undefined) { const d = t0 - o.hop; if (d >= 0 && d < 0.5) hop = -16 * Math.sin(d / 0.5 * Math.PI); if (d >= 0.45 && d < 0.65) sq = 1 - 0.06 * Math.sin((d - 0.45) / 0.2 * Math.PI); }
     let talkO = 0;

@@ -56,9 +56,13 @@
     const i = Math.floor(x), f = x - i, a = E.rng(E.hash(seed + ':' + i))() * 2 - 1, b = E.rng(E.hash(seed + ':' + (i + 1)))() * 2 - 1;
     const u = f * f * (3 - 2 * f); return a + (b - a) * u;
   };
-  // characters animate on twos (12 fps) like stop motion; data and camera at full frame rate
-  E.twos = t => Math.floor(t * 12) / 12;
-  E.boilFrame = t => Math.floor(t * 8);
+  // characters animate on twos like stop motion; data and camera at full frame rate
+  // Steps that divide 30 fps evenly (characters every 2 frames, boil every 4): an uneven 12/8 fps cadence on a
+  // 30 fps render pulses irregularly at ~8 Hz, which reads as flicker after YouTube's re-encode. +1e-6 keeps t = i/30
+  // from landing a hair below a step.
+  E.STEP = { chars: 15, boil: 7.5 };
+  E.twos = t => Math.floor(t * E.STEP.chars + 1e-6) / E.STEP.chars;
+  E.boilFrame = t => Math.floor(t * E.STEP.boil + 1e-6);
 
   // ---------- text ----------
   const FA_DIG = '۰۱۲۳۴۵۶۷۸۹';
@@ -107,7 +111,7 @@
   // ---------- rough (hand-drawn) shapes, memoized ----------
   const gen = rough.generator();
   const cache = new Map();
-  // E.R(type, args, opts, id, t): hand-drawn shape as SVG paths. Boils at 8 fps (seed changes) unless opts.still.
+  // E.R(type, args, opts, id, t): hand-drawn shape as SVG paths. Boils at E.STEP.boil (seed changes) unless opts.still.
   // Shapes are cached by (type, args, opts, seed); draw in local coordinates and move with E.g/E.tf so the cache hits.
   E.R = (type, args, o = {}, id = '', t = 0) => {
     const bf = o.still ? 0 : E.boilFrame(t);

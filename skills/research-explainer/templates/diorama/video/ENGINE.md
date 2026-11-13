@@ -108,7 +108,7 @@ or agents write scenes in parallel. If you need a helper, define it inside your 
 - **The puppet:** `E.comp.Pip(t, {x, y, s, poseKeys: [[t, 'rest'], ...], exprKeys: [[t, 'happy'], ...], look: [dx, dy], talk: [[t0, t1]], hop, prop})`.
   - Poses: rest, pointL, pointR, pointUp, think, cheer, shrug, hold, write, wave.
   - Expressions: neutral, happy, focused, puzzled, surprised.
-  - Animated on twos (12 fps). No walking and no hand contact: objects move on their own (tickets fly from the slot).
+  - Animated on twos (15 fps at 30 fps). No walking and no hand contact: objects move on their own (tickets fly from the slot).
   - Draw Pip through `E.comp.Bench(t, cam, { puppet: svg })` so the bench front hides the lower body.
 - **The set:** `E.comp.Bench(t, cam, {scale: {value, avg, avgK, bag, bagY, trueMark, lean, slotGlow}, window: {open,
   wind}, draught, board, boardShared, extraWall, puppet, extraL2})`. Parallax layers: wall 0.3, shelf 0.6, bench 1.0,

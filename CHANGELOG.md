@@ -3,6 +3,17 @@
 Newest first. Agents: read this after an update to learn new commands; every feature lands here and in SKILL.md in the
 same commit.
 
+## 0.6.1 (2026-11-13)
+
+- Fix: flicker on YouTube. The diorama engine boiled lines at 8/s and moved characters at 12/s on a 30 fps render, and the
+  watercolor short did the same: neither divides 30, so the frames that redraw everything landed at uneven gaps
+  (4,4,4,3 and 3,2,3,2), an irregular ~8 Hz pulse that YouTube's re-encode makes visible. Now boil 7.5/s (every 4th
+  frame) and characters 15/s (every 2nd), with a 1e-6 guard against float rounding (`E.STEP` in the diorama core).
+- New `scripts/check_cadence.py <video>`: finds stepped animation whose rate does not divide the fps (exit 1). Added to the
+  checks before delivering (SKILL.md 8.4) and to the render contract in references/motion.md.
+- HTML renders (diorama `render_seg.mjs`, `promo/render.mjs`) now convert to BT.709 and tag it, so players agree on colour
+  (they were untagged BT.601).
+
 ## 0.6.0 (2026-11-07)
 
 - Diorama template, sound: `work/probe_motion.mjs` (with `work/probe_hooks.js`) steps through the whole video at 15

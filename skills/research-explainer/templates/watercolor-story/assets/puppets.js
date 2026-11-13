@@ -1,4 +1,4 @@
-// Cut-paper puppets and the bakery set, drawn with rough.js (MIT). Hand-drawn parts are cached per boil seed (8 per
+// Cut-paper puppets and the bakery set, drawn with rough.js (MIT). Hand-drawn parts are cached per boil seed (7.5 per
 // second, like the series); faces and the scale's display are crisp SVG so expressions and numbers read. Every function
 // is pure: (seed, state) -> SVG string.
 (function () {

@@ -67,8 +67,9 @@ if (stills) {
   // exact even output size (the scaled screenshot can be a pixel off, and H.264 needs even sides)
   const W2 = W - (W % 2), H2 = H - (H % 2);
   const blur = sub > 1 ? `tmix=frames=${sub},select='eq(mod(n\\,${sub})\\,${sub - 1})',setpts=N/${fps}/TB,` : '';
-  const vf = ['-vf', `${blur}scale=${W2}:${H2}:flags=lanczos`];
+  const vf = ['-vf', `${blur}scale=${W2}:${H2}:flags=lanczos:out_color_matrix=bt709:out_range=tv`];   // BT.709 (HD) conversion
   const ff = spawn('ffmpeg', ['-v', 'error', '-y', '-f', 'image2pipe', '-framerate', String(fps * sub), '-i', '-', ...vf,
+    '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-color_range', 'tv',
     '-c:v', 'libx264', '-preset', 'medium', '-crf', '18', '-pix_fmt', 'yuv420p', '-r', String(fps), out], { stdio: ['pipe', 'inherit', 'inherit'] });
   let ffDone = false;
   ff.on('exit', code => { ffDone = true; if (code) { console.error(`\nffmpeg stopped (exit ${code}); see the message above`); process.exit(1); } });

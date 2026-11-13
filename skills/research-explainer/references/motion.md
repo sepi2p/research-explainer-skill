@@ -13,6 +13,11 @@ studio with Opus 5.5", x.com/0xMovez/status/2104216919033192746.)
   `np.random.default_rng(seed)`). Launch pages: `window.renderFrame(t)` with no timers, CSS transitions,
   requestAnimationFrame or state carried between frames. The renderer re-seeds `Math.random` per frame, but prefer
   `P.rng(seed)`.
+- **Stepped motion divides the frame rate.** Anything animated on a clock (line boil, characters on twos, sparkles,
+  shuffles) steps at a rate that divides the fps: at 30 fps every 2, 3, 4, 5 or 6 frames (15, 10, 7.5, 6, 5 per second);
+  at 24 fps 12, 8 or 6. Write `Math.floor(t * rate + 1e-6)` so t = i/fps never lands a hair below a step. Rates like 8/s
+  or 12/s at 30 fps redraw at uneven gaps (4,4,4,3 / 3,2,3,2): an irregular ~8 Hz pulse that YouTube's re-encode turns
+  into visible flicker. `scripts/check_cadence.py <video>` finds it (exit 1); run it on every draft.
 
 **Look: banned defaults** (the giveaways of generic AI video)
 - A centred title on a gradient as a shot; everything fading in; decorative corner labels and frame borders; glow on UI

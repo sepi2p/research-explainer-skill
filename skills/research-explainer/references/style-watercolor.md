@@ -21,7 +21,7 @@ stays crisp: captions, speech bubbles, the scale's display, the notepad, the num
 |---|---|
 | Canvas | 540x960 drafts, final `render --resolution portrait` (1080x1920); HyperFrames compositions |
 | Split | **painted once** (gpt-image-2): the empty set (1088x1920, quality high, 2 variants, pick one) and a plain paper wash. **drawn and painted live**: characters, furniture they touch (the counter), props (the scale, the bag of flour, a window whose curtains blow), data dabs |
-| Puppets | `assets/puppets.js`: pure `(seed, state) -> SVG`, rough.js parts cached per boil seed (8 per second), characters on twos (12 fps) with ±0.5° jitter, faces crisp (eyes with a catch-light, brows, mouth) |
+| Puppets | `assets/puppets.js`: pure `(seed, state) -> SVG`, rough.js parts cached per boil seed (7.5 per second), characters at 15 fps (both divide 30 fps evenly: uneven steps flicker on YouTube) with ±0.5° jitter, faces crisp (eyes with a catch-light, brows, mouth) |
 | Watercolor filter (`assets/styles/watercolor.js`) | displacement (fractal noise 0.035, 3 octaves, scale 5) -> wet rim (alpha minus its 2.4 px blur, colour minus 0.6 of it) -> pigment grain (noise 0.75, alpha 0.34) -> wash blotches (noise 0.012) ; fills mixed 20 % toward paper `#FFFBF2`; every filled path gets the filter |
 | Ink | rough.js roughness 1.6, bowing 1.3, stroke 1.15 px `#5B4E46` at 80 % opacity; navy `#1F2A44` only for crisp faces and text |
 | Bubbles | white paper `#FFFDF8`, no outline, soft shadow `2px 4px 7px rgba(58,42,26,0.38)`, karaoke words turn brick `#B5533C` on the narrator's word times |
