@@ -3,6 +3,21 @@
 Newest first. Agents: read this after an update to learn new commands; every feature lands here and in SKILL.md in the
 same commit.
 
+## 0.6.2 (2026-11-14)
+
+- Fix: flicker in high-resolution exports. The HTML renderers (diorama `render_seg.mjs`, `promo/render.mjs`) took each
+  screenshot right after drawing the frame, before the browser had finished painting it. Now and then a half-painted
+  frame was captured: one wrong frame between two right ones, seen as flicker on YouTube. A 1440p export had 37 of
+  them (36 under a full-screen `mix-blend-mode` layer); its 480p draft had none. The renderers now wait two animation
+  frames before every screenshot (`__rxPainted`); the same shot re-rendered went from 21 glitch frames in 10 s to 0.
+- New `scripts/check_glitch.py <video>`: finds single wrong frames (a frame unlike both neighbours while the
+  neighbours agree); exit 1 if any. Run it on every final export itself (SKILL.md 8.6); a clean draft proves nothing.
+- New `scripts/check_static.py <video> --timeline timeline.json` (or `--srt`): finds stretches where the picture stays
+  still while the narrator talks; exit 1 over 2.5 s or over 8 % of the spoken time (SKILL.md 8.5).
+- references/motion.md: "Pace" rules (a word-cued change every 2 s, a camera move every 5-6 s, step-by-step breakdowns,
+  no on-screen text that repeats the narration), "Script pace", and "Capture: wait for paint".
+- Diorama template: `make_cuemap.py` no longer crashes when a video has no SFX cues.
+
 ## 0.6.1 (2026-11-13)
 
 - Fix: flicker on YouTube. The diorama engine boiled lines at 8/s and moved characters at 12/s on a 30 fps render, and the

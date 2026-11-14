@@ -43,6 +43,10 @@ await page.addInitScript(({ format, beats }) => {
   Math.random = () => { s |= 0; s = s + 0x6D2B79F5 | 0; let x = Math.imul(s ^ s >>> 15, 1 | s);
     x = x + Math.imul(x ^ x >>> 7, 61 | x) ^ x; return ((x ^ x >>> 14) >>> 0) / 4294967296; };
   window.__rxFrame = t => { s = Math.round(t * 1e4) + 1; window.renderFrame(t); };
+  // wait until the browser has painted the new frame (two animation frames) before the screenshot. Without it a
+  // high-resolution capture sometimes grabs a half-painted frame (stale tiles): single wrong frames that read as
+  // flicker on YouTube, worst under full-screen blend layers (mix-blend-mode). scripts/check_glitch.py finds them.
+  window.__rxPainted = () => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(() => r(true))));
 }, { format, beats });
 await page.addInitScript({ path: path.join(here, 'runtime.js') });
 await page.addInitScript(css => {
@@ -56,7 +60,7 @@ if (stills) {
   const dir = opt('stills-dir', 'stills');
   fs.mkdirSync(dir, { recursive: true });
   for (const t of stills.split(',').map(Number)) {
-    await page.evaluate(t => window.__rxFrame(t), t);
+    await page.evaluate(t => { window.__rxFrame(t); return window.__rxPainted(); }, t);
     await page.screenshot({ path: path.join(dir, `t${t.toFixed(2).padStart(6, '0')}.png`) });
   }
 } else {
@@ -72,7 +76,7 @@ if (stills) {
   ff.on('exit', code => { ffDone = true; if (code) { console.error(`\nffmpeg stopped (exit ${code}); see the message above`); process.exit(1); } });
   const n = Math.round(duration * fps * sub);
   for (let k = 0; k < n; k++) {
-    await page.evaluate(t => window.__rxFrame(t), k / (fps * sub));
+    await page.evaluate(t => { window.__rxFrame(t); return window.__rxPainted(); }, k / (fps * sub));
     const buf = await page.screenshot({ type: 'jpeg', quality: 92 });
     if (ffDone) break;
     if (!ff.stdin.write(buf)) await new Promise(r => { ff.stdin.once('drain', r); ff.once('exit', r); });

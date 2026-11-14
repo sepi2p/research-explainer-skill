@@ -171,7 +171,14 @@ voices in [references/voice.md](references/voice.md).
 4. Stepped animation: `python3 scripts/check_cadence.py <video.mp4>` on every draft (diorama, short and watercolor
    templates too). Exit 1 means a boil or on-twos rate does not divide the frame rate and the video will flicker on
    YouTube; fix the rate (references/motion.md, render contract) before export.
-5. Report to the user: length, size, languages, voice, the final review scores, what was checked, anything you could not
+5. Pace: `python3 scripts/check_static.py <video.mp4> --timeline timeline.json` (or `--srt`). Exit 1 means the
+   picture stays still while the narrator talks (over 2.5 s, or more than 8 % of the spoken time); add word-cued
+   visual changes, camera moves and step-by-step breakdowns (references/motion.md, "Pace") and re-render.
+6. Glitch frames: `python3 scripts/check_glitch.py <video.mp4>` on every FINAL (high-resolution) render. Exit 1 means
+   single frames were captured half-painted (seen as flicker on YouTube); the renderers wait for paint before each
+   screenshot, so re-render with the current render_seg.mjs / promo/render.mjs. A clean 480p draft does not prove a
+   clean 1440p export: run it on the export itself.
+7. Report to the user: length, size, languages, voice, the final review scores, what was checked, anything you could not
    verify, and what you would improve next.
 
 ## 9. Slides (optional)

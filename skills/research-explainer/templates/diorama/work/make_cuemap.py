@@ -133,7 +133,7 @@ for t in sfx(ERROR_SFX): hits.append(dict(t=t, kind="error", sfx_class="avoid", 
 for t in sfx(ROW_SFX): hits.append(dict(t=t, kind="row", sfx_class="locked", note="term-wall row: harp chord + next ladder note"))
 ts = sorted(c["t"] for c in CUES); run = ts[:1]
 for t in ts[1:] + [1e9]:
-    if t - run[-1] <= 0.3: run.append(t); continue
+    if run and t - run[-1] <= 0.3: run.append(t); continue
     if len(run) >= 4: hits.append(dict(t=run[0], end=run[-1], kind="cascade", sfx_class="avoid", note=f"{len(run)} SFX: pulse out, sustain only"))
     run = [t]
 last = BEATS[-1]["end"]

@@ -19,6 +19,24 @@ studio with Opus 5.5", x.com/0xMovez/status/2104216919033192746.)
   or 12/s at 30 fps redraw at uneven gaps (4,4,4,3 / 3,2,3,2): an irregular ~8 Hz pulse that YouTube's re-encode turns
   into visible flicker. `scripts/check_cadence.py <video>` finds it (exit 1); run it on every draft.
 
+**Pace: the picture never waits for the voice** (user feedback on a 15-minute draft: "the visuals stay the same while
+the voice talks")
+- Under speech, something on screen changes at least every 2 s, cued to the words it illustrates (E.cue): a part
+  arrives, a number counts, a highlight moves, an arrow draws, a slip slides. No still picture over 2.5 s while the
+  narrator talks.
+- The camera moves at least every 5-6 s: push in to the detail being named, pull out to show where it sits, pan to the
+  next actor. Alternate wide and close; a cut to a close-up counts.
+- Break every mechanism down on screen: build it part by part as it is explained (input, step, output), animate the
+  flow through it, then show it run on the example. A card that is read aloud while it holds still is not a breakdown.
+- On-screen text never repeats the narration word for word: show the thing, label it in 1-4 words.
+- Settle beats show the solution working again, in motion; they don't restate it.
+- Check every draft: `scripts/check_static.py <video> --timeline timeline.json` (exit 1 = too still).
+
+**Script pace**
+- No line restates the previous one; say each result once (one "3 of 3", not one per beat); cut rule cards that only
+  repeat what was just shown. Tighten every line to its information; a 15-minute draft lost 30 % this way without
+  losing a fact.
+
 **Look: banned defaults** (the giveaways of generic AI video)
 - A centred title on a gradient as a shot; everything fading in; decorative corner labels and frame borders; glow on UI
   chrome; particle bursts that stand for nothing. Our status tag and source line are not decoration: one small, fixed place.
@@ -100,3 +118,10 @@ full render -> polish -> sound -> final. Fix pacing in the animatic, never in th
 For a new film use a high reasoning effort; for small fixes a normal one. When scenes are coded in parallel (subagents),
 first write `docs/animation_guide.md` (palette, type sizes, spring presets, motion vocabulary, the banned list, one finished
 scene as the example) so every scene is coded in the same style; then one critique pass over the assembled video.
+
+## Capture: wait for paint (2026-11-14)
+A frame-by-frame browser render must let the page paint before each screenshot (two requestAnimationFrame calls; the
+renderers do this in `__rxPainted`). Without it, a 1440p export of an approved draft had 37 half-painted frames, 36 of
+them in an opening shot under a full-screen `mix-blend-mode: saturation` layer; YouTube viewers saw that shot flicker.
+The 480p draft had none, so check the export itself with `scripts/check_glitch.py`. Prefer plain opacity overlays to
+full-screen blend modes: they are cheaper to paint and look the same on every device.
