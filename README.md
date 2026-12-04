@@ -141,6 +141,7 @@ python3 $SK/rx.py build en --voice piper                              # English,
 
 ```
 skills/research-explainer/      the skill: SKILL.md, references/, scripts/rx.py + explainer library, templates/, fonts
+skills/youtube-shortmaker/      hook-only YouTube Shorts (9:16 teasers) from a finished diorama film
 skills/manim-composer/          scene planning (bundled, MIT, by Adithya S Kolavi)
 skills/manimce-best-practices/  Manim CE coding (bundled, MIT, by Adithya S Kolavi)
 skills/manimgl-best-practices/  ManimGL (optional, CC BY-NC-SA 4.0, by Adithya S Kolavi after 3Blue1Brown)

@@ -3,6 +3,15 @@
 Newest first. Agents: read this after an update to learn new commands; every feature lands here and in SKILL.md in the
 same commit.
 
+## 0.7.0 (2026-12-04)
+
+- New skill `youtube-shortmaker`: hook-only YouTube Shorts from a finished diorama-engine film. New hook and cliffhanger
+  lines in the film's voice (`scripts/voice_lines.py`, paid voice: ask first), `scripts/make_teaser.py` (timing layout,
+  sound: film voice + new lines + a fresh ducked music bed at -14 LUFS, quick-mode crops with burned-in text),
+  `scripts/vert/` (a 540 x 960 page that reuses the film's engine read-only, a text layer with hook box, captions,
+  cliffhanger end card and a thumbnail mode, and the scene brief for agents), `references/upload_template.md`.
+  Native 9:16 animation replaced cropped 16:9 footage after owner review.
+
 ## 0.6.2 (2026-11-14)
 
 - Fix: flicker in high-resolution exports. The HTML renderers (diorama `render_seg.mjs`, `promo/render.mjs`) took each
